@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samrat – Website Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#101646; --gold:#FFC93C;
+  --bg:#FFFFFF; --ink:#17215E; --muted:#4F5679; --line:#D9DCEB; --field:#F4F5FB; --accent:#17215E; --accent-ink:#FFFFFF; --soft:#F4F5FB;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B0F2E;--ink:#EEF0FF;--muted:#A9AED0;--line:#2A3166;--field:#161B44;--accent:#FFC93C;--accent-ink:#101646;--soft:#12173F;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B0F2E;--ink:#EEF0FF;--muted:#A9AED0;--line:#2A3166;--field:#161B44;--accent:#FFC93C;--accent-ink:#101646;--soft:#12173F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind",system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+
+/* HERO */
+.hero{position:relative;background:var(--navy);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding:calc(48px + env(safe-area-inset-top,0px)) 0 72px;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.hero::before{width:360px;height:360px;background:#3B4DDB;top:-120px;right:-80px}
+.hero::after{width:300px;height:300px;background:var(--gold);opacity:.22;bottom:-140px;left:-100px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:40px;align-items:center}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin:0 0 22px;opacity:0;animation:up .7s .1s forwards}
+.dot{width:10px;height:10px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+h1{font-weight:800;font-size:clamp(42px,10.5vw,76px);line-height:1;letter-spacing:-.025em;margin-bottom:22px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 .w i{display:inline-block;font-style:normal;transform:translateY(110%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .gold i{color:var(--gold)}
+@keyframes rise{to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero p.sub{font-size:19px;max-width:28em;margin:0 0 28px;color:#D6DAF5;opacity:0;animation:up .8s 1s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:up .8s 1.2s forwards}
+.btn{display:inline-block;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:12px;padding:14px 24px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* BROWSER MOCKUP: the one memorable moment */
+.browser{background:#fff;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;color:#17215E;opacity:0;animation:up .9s .6s forwards,float 6s 1.5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px) rotate(-.6deg)}}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#E9EBF7}
+.bar b{width:9px;height:9px;border-radius:50%;background:#B9BEDB}
+.bar span{margin-left:8px;flex:1;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:#4F5679;white-space:nowrap;overflow:hidden}
+.bar span::after{content:"|";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.page{padding:16px;display:grid;gap:12px;min-height:230px}
+.nav{height:12px;border-radius:6px;background:#E9EBF7;width:0;animation:grow .6s 1.4s forwards}
+.l1,.l2{height:20px;border-radius:6px;background:#17215E;width:0;animation:grow .7s forwards}
+.l1{animation-delay:1.8s;--w:78%}.l2{height:20px;background:#FFC93C;animation-delay:2.1s;--w:52%}
+.nav{--w:100%}
+.p{height:9px;border-radius:5px;background:#D9DCEB;width:0;animation:grow .6s 2.4s forwards;--w:90%}
+@keyframes grow{to{width:var(--w)}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cards i{height:58px;border-radius:8px;background:#F4F5FB;border:1px solid #D9DCEB;transform:scale(0);animation:pop .5s forwards}
+.cards i:nth-child(1){animation-delay:2.7s}.cards i:nth-child(2){animation-delay:2.85s}.cards i:nth-child(3){animation-delay:3s}
+@keyframes pop{60%{transform:scale(1.08)}to{transform:scale(1)}}
+.live{justify-self:start;font-size:12px;font-weight:600;background:#E7F9EF;color:#12804A;border-radius:99px;padding:3px 12px;opacity:0;animation:up .5s 3.4s forwards}
+
+/* TRUST */
+.trust{background:var(--gold);color:var(--navy)}
+.trust ul{list-style:none;margin:0 auto;padding:18px 20px;max-width:900px;display:grid;gap:10px;font-weight:600}
+@media(min-width:700px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+.trust li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:13px}
+
+section{padding:60px 0}
+h2{font-size:clamp(28px,6vw,38px);line-height:1.1;margin-bottom:26px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:18px 0;border-top:1px solid var(--line);transition:padding-left .25s}
+.list li:hover{padding-left:12px}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{display:block;font-size:20px}.list span{color:var(--muted)}
+
+/* PROCESS */
+.process{background:var(--soft)}
+.steps{position:relative;display:grid;gap:26px;padding-left:44px}
+.steps::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.steps::after{content:"";position:absolute;left:15px;top:6px;width:3px;height:var(--prog,0%);max-height:calc(100% - 12px);background:var(--accent);border-radius:3px;transition:height 1.6s ease}
+.steps.in{--prog:100%}
+.step{position:relative}
+.step::before{content:attr(data-n);position:absolute;left:-44px;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--bg);border:3px solid var(--line);transition:.4s}
+.steps.in .step::before{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps.in .step:nth-child(2)::before{transition-delay:.4s}.steps.in .step:nth-child(3)::before{transition-delay:.8s}.steps.in .step:nth-child(4)::before{transition-delay:1.2s}
+.step h3{font-size:20px}.step p{margin:2px 0 0;color:var(--muted)}
+
+/* FORM */
+form{display:grid;gap:16px;max-width:620px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.msg{min-height:1.5em;color:var(--muted);margin:0}
+footer{padding:28px 0 90px;color:var(--muted);font-size:15px}
+
+/* FLOATING WHATSAPP */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:8px;background:#25D366;color:#073B1C;font-weight:600;text-decoration:none;border-radius:99px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.3),0 0 0 0 rgba(37,211,102,0)}}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="tag"><span class="dot"></span>Samrat · Web Developer · Naye projects ke liye available</p>
+      <h1><span class="w"><i style="animation-delay:.2s">Aapka</i></span> <span class="w"><i style="animation-delay:.32s">business,</i></span><br><span class="w gold"><i style="animation-delay:.5s">ab</i></span> <span class="w gold"><i style="animation-delay:.62s">online.</i></span></h1>
+      <p class="sub">Tez, saaf aur mobile pe badhiya chalne wali website. Aap bas batao kya chahiye, baaki main sambhal lunga.</p>
+      <div class="cta">
+        <a class="btn gold" href="#contact">Website banwani hai</a>
+        <a class="btn ghost" href="#process">Kaam kaise hota hai</a>
+      </div>
+    </div>
+    <div class="browser" aria-hidden="true">
+      <div class="bar"><b></b><b></b><b></b><span>aapkabusiness.in</span></div>
+      <div class="page">
+        <div class="nav"></div><div class="l1"></div><div class="l2"></div>
+        <div class="p"></div>
+        <div class="cards"><i></i><i></i><i></i></div>
+        <div class="live">● Live ho gayi</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trust"><ul>
+  <li>Seedha developer se baat, koi beech wala nahi</li>
+  <li>Har website mobile pe check karke deti jaati hai</li>
+  <li>Kaam shuru hone se pehle kya milega, saaf bata diya jaata hai</li>
+  <li>Website ke baad bhi madad ke liye WhatsApp pe available</li>
+</ul></div>
+
+<main>
+  <section>
+    <div class="wrap rv">
+      <h2>Main kya banata hoon</h2>
+      <ul class="list">
+        <li><b>Business website</b><span>Dukaan, clinic, coaching, salon: services, photos aur location ek jagah.</span></li>
+        <li><b>Portfolio website</b><span>Creators, designers aur freelancers ke liye apna kaam dikhane ki jagah.</span></li>
+        <li><b>Landing page</b><span>Ek offer ya event ke liye ek page jo seedha enquiry laye.</span></li>
+        <li><b>Website ka sudhaar</b><span>Purani website slow ya mobile pe kharab hai? Use theek kar deta hoon.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <h2 class="rv">Kaam kaise hota hai</h2>
+      <div class="steps" id="steps">
+        <div class="step" data-n="1"><h3>Aap batao</h3><p>WhatsApp pe bata do business kya hai aur website se kya chahiye.</p></div>
+        <div class="step" data-n="2"><h3>Plan aur price</h3><p>Kya banega, kitna time lagega aur kharcha kitna, pehle saaf likh kar.</p></div>
+        <div class="step" data-n="3"><h3>Website banti hai</h3><p>Aap beech mein dekh sakte ho aur badlav bata sakte ho.</p></div>
+        <div class="step" data-n="4"><h3>Live aur support</h3><p>Website online hoti hai, aur uske baad bhi sawal pooch sakte ho.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap rv">
+      <h2>Mujhse contact karo</h2>
+      <form id="f" novalidate>
+        <label>Aapka naam<input id="n" autocomplete="name" required></label>
+        <label>Phone ya WhatsApp number<input id="p" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label>Kaisi website chahiye?
+          <select id="t">
+            <option>Business website</option><option>Portfolio website</option><option>Landing page</option>
+            <option>Purani website theek karwani hai</option><option>Pata nahi, baat karni hai</option>
+          </select>
+        </label>
+        <label>Thoda bata do<textarea id="m" placeholder="Business ka naam, kya chahiye, kab tak chahiye"></textarea></label>
+        <div class="actions">
+          <button class="btn" type="button" id="wa">WhatsApp pe bhejo</button>
+          <button class="btn ghost" type="button" id="em" style="color:var(--ink)">Email bhejo</button>
+        </div>
+        <p class="msg" id="out" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Samrat. Website banwane se pehle sawal poochna aapka haq hai, poochiye.</div></footer>
+
+<a class="fab" id="fab" href="#contact" aria-label="WhatsApp pe baat karo">💬 WhatsApp</a>
+
+<script>
+var WHATSAPP_NUMBER = "916393059317";
+var EMAIL = "samrat48667@gmail.com";
+var $=function(i){return document.getElementById(i)};
+function text(){
+  var g=function(i){return $(i).value.trim()};
+  return "Namaste Samrat, main "+(g("n")||"(naam)")+" hoon.\nChahiye: "+g("t")+(g("p")?"\nMera number: "+g("p"):"")+(g("m")?"\n\n"+g("m"):"");
+}
+function ok(){
+  if(!$("n").value.trim()){$("out").textContent="Pehle apna naam likho.";$("n").focus();return false}
+  $("out").textContent="";return true;
+}
+$("fab").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Namaste Samrat, mujhe website banwani hai.");
+$("fab").target="_blank";$("fab").rel="noopener";
+$("wa").addEventListener("click",function(){
+  if(!ok())return;
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text()),"_blank","noopener");
+});
+$("em").addEventListener("click",function(){
+  if(!ok())return;
+  window.location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Website ke liye enquiry")+"&body="+encodeURIComponent(text());
+});
+var els=document.querySelectorAll(".rv,#steps");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.25});
+  els.forEach(function(e){io.observe(e)});
+}else{els.forEach(function(e){e.classList.add("in")})}
+</script>
+</body>
+</html>
